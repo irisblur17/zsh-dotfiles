@@ -1,5 +1,6 @@
 () {
-  local theme="${${(%):-%x}:A:h:h}/appearance/warp"
+  local preset=warp  # warp or dms-purple
+  local theme="${${(%):-%x}:A:h:h}/appearance/$preset"
 
   if [[ -z ${STARSHIP_CONFIG:-} ]]; then
     export STARSHIP_CONFIG="$theme/starship.toml"

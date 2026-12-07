@@ -15,7 +15,7 @@
 # 
 
 # mattmc3/zephyr/plugin/history
-zstyle ':zephyr:plugin:history:aux:sqlite' enable yes
-zstyle ':zephyr:plugin:history:aux:json' enable yes
+(( $+commands[sqlite3] )) && zstyle ':zephyr:plugin:history:aux:sqlite' enable yes
+(( $+commands[jq] )) && zstyle ':zephyr:plugin:history:aux:json' enable yes
 
 
