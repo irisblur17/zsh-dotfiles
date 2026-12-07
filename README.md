@@ -2,6 +2,10 @@
 
 Personal Zsh configuration using `ZDOTDIR`.
 
+Install Antidote before starting Zsh. On Arch, install `zsh-antidote` from the AUR. On macOS, run `brew install antidote`.
+
+For a Nix package or another layout, set `ANTIDOTE_INIT_FILE` to the installed `antidote.zsh` before `.zshrc` runs.
+
 To use it, clone this repo and create symlinks from your home directory:
 
 ```sh

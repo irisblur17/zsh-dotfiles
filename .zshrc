@@ -20,14 +20,11 @@ for _rc in ${ZDOTDIR:-$HOME}/.zshrc.pre.d/*.zsh(N); do
 done
 unset _rc
 
-# Clone antidote if necessary.
-if [[ ! -d ${ZDOTDIR:-$HOME}/.antidote ]]; then
-  git clone https://github.com/mattmc3/antidote ${ZDOTDIR:-$HOME}/.antidote
+# Load Antidote from the installed package.
+if _antidote_init_file=$(antidote-init-path); then
+  source "$_antidote_init_file" && antidote load
 fi
-
-# Create an amazing Zsh config using antidote plugins.
-source ${ZDOTDIR:-$HOME}/.antidote/antidote.zsh
-antidote load
+unset _antidote_init_file
 
 # Source anything in .zshrc.d.
 for _rc in ${ZDOTDIR:-$HOME}/.zshrc.d/*.zsh(N); do

@@ -1,0 +1,23 @@
+#!/bin/zsh
+
+emulate -L zsh
+
+local init=${ANTIDOTE_INIT_FILE:-} hint prefix
+if [[ -n $init ]]; then
+  hint="ANTIDOTE_INIT_FILE must point to a readable antidote.zsh (current: $init)."
+elif [[ $OSTYPE == darwin* ]]; then
+  hint='Install with brew install antidote, or set ANTIDOTE_INIT_FILE.'
+  if (( $+commands[brew] )) && prefix=$(command brew --prefix antidote 2>/dev/null) && [[ -n $prefix ]]; then
+    init=$prefix/share/antidote/antidote.zsh
+  fi
+else
+  init=/usr/share/zsh-antidote/antidote.zsh
+  hint='On Arch, install the zsh-antidote AUR package, or set ANTIDOTE_INIT_FILE to the installed antidote.zsh.'
+fi
+
+if [[ ! -f $init || ! -r $init ]]; then
+  print -ru2 -- "Antidote: $hint"
+  return 1
+fi
+
+print -r -- "${init:A}"
