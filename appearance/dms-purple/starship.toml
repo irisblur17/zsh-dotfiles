@@ -1,0 +1,102 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "dms_purple"
+add_newline = true
+
+format = """
+${custom.ssh_identity}\
+([](fg:primary-container)$directory[](fg:primary-container))\
+( [](fg:capsule)$git_branch$git_status[](fg:capsule))\
+( [](fg:capsule)$conda[](fg:capsule))\
+( [](fg:capsule)$python[](fg:capsule))\
+( [](fg:capsule)$nodejs[](fg:capsule))\
+$fill\
+$cmd_duration\
+$line_break\
+$character"""
+
+# DMS Weather surfaces and a directory accent inspired by Palette 08.
+[palettes.dms_purple]
+primary = "#d4c1ff"
+primary-container = "#43335e"
+on-primary-container = "#e1caf8"
+secondary = "#d0c7df"
+branch-rose = "#e7c0df"
+environment-rose = "#ffbef4"
+outline = "#9d98a1"
+error = "#f3bebb"
+capsule = "#2f2c35"
+
+[custom.ssh_identity]
+description = "User and host in SSH sessions"
+when = true
+shell = ["sh"]
+command = '''
+[ -n "${SSH_CONNECTION-}${SSH_CLIENT-}${SSH_TTY-}" ] || exit 0
+username=$(id -un) || exit 1
+host=$(uname -n) || exit 1
+printf '%s@%s' "$username" "${host%%.*}"
+'''
+format = '([](fg:capsule)[󰀓 $output]($style)[](fg:capsule) )'
+style = "bold fg:on-primary-container bg:capsule"
+
+[directory]
+format = "[$path]($style)"
+style = "bold fg:on-primary-container bg:primary-container"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[$symbol $branch]($style)"
+symbol = "󰘬"
+style = "bold fg:branch-rose bg:capsule"
+truncation_length = 24
+
+[git_status]
+format = '([ 󰈤$all_status$ahead_behind]($style))'
+style = "bold fg:primary bg:capsule"
+conflicted = " !${count}"
+stashed = " *${count}"
+untracked = " ?${count}"
+modified = " ~${count}"
+staged = " +${count}"
+renamed = " »${count}"
+deleted = " -${count}"
+typechanged = " T${count}"
+ahead = " ↑${count}"
+behind = " ↓${count}"
+diverged = " ↑${ahead_count} ↓${behind_count}"
+
+[conda]
+format = '[󰞷 $environment]($style)'
+style = "bold fg:environment-rose bg:capsule"
+ignore_base = true
+
+[python]
+format = '[󰞷 $virtualenv]($style)'
+style = "bold fg:environment-rose bg:capsule"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+detect_env_vars = ["VIRTUAL_ENV"]
+
+[nodejs]
+format = '([󰎙 $version]($style))'
+style = "bold fg:environment-rose bg:capsule"
+
+[fill]
+symbol = " "
+style = "none"
+
+[cmd_duration]
+min_time = 2000
+format = '  [\($duration\)]($style)'
+style = "fg:outline"
+
+[character]
+success_symbol = "[❯](bold fg:primary)"
+error_symbol = "[❯](bold fg:error)"
+vimcmd_symbol = "[❮](bold fg:secondary)"
+vimcmd_replace_one_symbol = "[❮](bold fg:secondary)"
+vimcmd_replace_symbol = "[❮](bold fg:secondary)"
+vimcmd_visual_symbol = "[❮](bold fg:secondary)"

@@ -1,0 +1,3 @@
+# Leave downloaded presets out of Git.
+*
+!.gitignore
