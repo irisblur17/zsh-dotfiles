@@ -2,6 +2,8 @@
 # zsh-users/zsh-history-substring-search
 # 
 
+(( $+functions[history-substring-search-up] && $+functions[history-substring-search-down] )) || return 0
+
 [[ -v terminfo ]] || zmodload zsh/terminfo
 
 if [[ -n "$terminfo[kcuu1]" ]]; then

@@ -66,9 +66,10 @@ function _starship_preview_plugin {
     local bundle=$1 entry=$2 plugin_dir=${3:-}
     if [[ -z $plugin_dir || ! -r $plugin_dir/$entry ]]; then
         if (( ! $+functions[antidote] )); then
-            local init=${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}/.antidote/antidote.zsh
-            [[ -r $init ]] || init=${_starship_preview_root:h}/.antidote/antidote.zsh
-            [[ -r $init ]] || return 1
+            local init
+            local -a fpath=("${_starship_preview_root:h}/.zfunctions" "${fpath[@]}")
+            autoload -Uz antidote-init-path
+            init=$(antidote-init-path 2>/dev/null) || return
             source "$init" || return
         fi
         plugin_dir=$(antidote path "$bundle") || return
