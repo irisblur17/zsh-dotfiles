@@ -14,8 +14,7 @@ mattmc3/zephyr path:plugins/compstyle post:compstyle_zephyr_setup
 mattmc3/zephyr path:plugins/editor
 
 # Fuzzy completion UI
-# Requires the external `fzf` command.
-aloxaf/fzf-tab
+aloxaf/fzf-tab conditional:has-fzf
 
 # History
 mattmc3/zephyr path:plugins/history

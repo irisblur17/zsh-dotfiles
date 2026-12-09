@@ -80,6 +80,7 @@ function _starship_preview_plugin {
 
 function _starship_preview_highlight_line {
     local line=$1 span style attribute active_style=none rendered
+    local reset_style=$'%b%u\e[0m'
     local -a reply fields styles
     local -i index start end
 
@@ -101,7 +102,7 @@ function _starship_preview_highlight_line {
     for (( index = 1; index <= ${#line}; ++index )); do
         style=${styles[index]:-none}
         if [[ $style != $active_style ]]; then
-            [[ $active_style == none ]] || rendered+=$'\e[0m'
+            [[ $active_style == none ]] || rendered+=$reset_style
             for attribute in ${(s:,:)style}; do
                 case $attribute in
                     fg=*) rendered+="%F{${attribute#fg=}}" ;;
@@ -114,7 +115,7 @@ function _starship_preview_highlight_line {
         fi
         rendered+=${line[index]//\%/%%}
     done
-    [[ $active_style == none ]] || rendered+=$'\e[0m'
+    [[ $active_style == none ]] || rendered+=$reset_style
     print -Pr -- "$rendered"
 }
 

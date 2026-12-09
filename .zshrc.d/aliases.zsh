@@ -7,8 +7,8 @@
 alias _=sudo
 alias g=git
 
-# mask built-ins with better defaults
-alias vi=vim
+# Prefer Vim when installed.
+(( $+commands[vim] )) && alias vi=vim
 
 # more ways to ls
 alias ldot='ls -ld .*'
@@ -22,7 +22,7 @@ alias tarls="tar -tvf"
 alias untar="tar -xf"
 
 # find
-alias fd='find . -type d -name'
+(( $+commands[fd] )) || alias fd='find . -type d -name'
 alias ff='find . -type f -name'
 
 # url encode/decode
@@ -33,6 +33,14 @@ alias urlencode='python3 -c "import sys, urllib.parse as ul; \
 
 # misc
 alias please=sudo
-alias zshrc='${EDITOR:-vim} "${ZDOTDIR:-$HOME}"/.zshrc'
 alias zbench='for i in {1..10}; do /usr/bin/time zsh -lic exit; done'
 alias zdot='cd ${ZDOTDIR:-~}'
+
+function zshrc {
+  local default_editor=vi
+  local -a editor
+
+  (( $+commands[vim] )) && default_editor=vim
+  editor=(${(z)${EDITOR:-$default_editor}})
+  "${(@Q)editor}" "${ZDOTDIR:-$HOME}/.zshrc"
+}

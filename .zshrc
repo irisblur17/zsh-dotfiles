@@ -11,15 +11,6 @@ autoload -Uz $ZFUNCDIR/*(.:t)
 # Set any zstyles you might use for configuration.
 [[ ! -f ${ZDOTDIR:-$HOME}/.zstyles ]] || source ${ZDOTDIR:-$HOME}/.zstyles
 
-# Source anything in .zshrc.pre.d before loading plugins.
-for _rc in ${ZDOTDIR:-$HOME}/.zshrc.pre.d/*.zsh(N); do
-  # Ignore tilde files.
-  if [[ $_rc:t != '~'* ]]; then
-    source "$_rc"
-  fi
-done
-unset _rc
-
 # Load Antidote from the installed package.
 if _antidote_init_file=$(antidote-init-path); then
   source "$_antidote_init_file" && antidote load
@@ -34,3 +25,10 @@ for _rc in ${ZDOTDIR:-$HOME}/.zshrc.d/*.zsh(N); do
   fi
 done
 unset _rc
+
+# Apply personal overrides after the shared configuration.
+_zsh_custom_file="${XDG_CONFIG_HOME:-$HOME/.config}/zsh-custom.zsh"
+if [[ -f $_zsh_custom_file && -r $_zsh_custom_file ]]; then
+  source "$_zsh_custom_file"
+fi
+unset _zsh_custom_file
