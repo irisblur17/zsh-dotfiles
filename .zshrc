@@ -25,3 +25,10 @@ for _rc in ${ZDOTDIR:-$HOME}/.zshrc.d/*.zsh(N); do
   fi
 done
 unset _rc
+
+# Apply personal overrides after the shared configuration.
+_zsh_custom_file="${XDG_CONFIG_HOME:-$HOME/.config}/zsh-custom.zsh"
+if [[ -f $_zsh_custom_file && -r $_zsh_custom_file ]]; then
+  source "$_zsh_custom_file"
+fi
+unset _zsh_custom_file
