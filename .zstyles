@@ -10,6 +10,9 @@
 # zstyle ':antidote:bundle' file ${ZDOTDIR:-~}/.zplugins.txt
 # zstyle ':antidote:bundle' use-friendly-names 'yes'
 
+# Reuse recent completion dumps to speed up startup.
+zstyle ':plugin:ez-compinit' 'use-cache' 'yes'
+
 # 
 # History
 # 
